@@ -56,10 +56,7 @@ cmake --build build -j
 
 # 复制生成的 .so 文件（支持不同 Python 版本的命名）
 SO_FILE=$(find build -name "_C.cpython-*.so" | head -n1)
-if [ -z "$SO_FILE" ]; then
-    echo "Error: _C.so not found in build directory!"
-    exit 1
-fi
 
-cp "$SO_FILE" flash_muon_npu/_C.so
-echo "Copied $SO_FILE to flash_muon_npu/_C.so"
+cp "$SO_FILE" flash_muon_npu/
+
+echo "Generate .so file to flash_muon_npu/$SO_FILE"
