@@ -76,8 +76,10 @@ max_rel_diff = rel_diff.max().item()
 # -------------------------------
 # Print Results
 # -------------------------------
+print(f"\n Acc:")
 print(f"Max absolute difference: {max_abs_diff:.2e}")
 print(f"Max relative difference: {max_rel_diff:.2e}")
+print(f"\n Performance:")
 print(f"fast_newtonschulz time:   {time_fast * 1000:.3f} ms")
 print(f"baseline_newtonschulz time: {time_baseline * 1000:.3f} ms")
 print(f"Speedup: {time_baseline / time_fast:.2f}x")

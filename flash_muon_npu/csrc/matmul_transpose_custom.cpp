@@ -87,9 +87,9 @@ __aicore__ inline void CalcGMOffset(int blockIdx, const TCubeTiling &tiling, int
 extern "C" __global__ __aicore__ void matmul_transpose_custom(GM_ADDR a, GM_ADDR b, GM_ADDR c, GM_ADDR workspace,
                                                               GM_ADDR tilingGm)
 {
-    using A_T = __bf16;
-    using B_T = __bf16;
-    using C_T = __bf16;
+    using A_T = bfloat16_t;
+    using B_T = bfloat16_t;
+    using C_T = bfloat16_t;
 
     AscendC::TPipe pipe;
     TCubeTiling tiling;

@@ -28,7 +28,7 @@ uint8_t *GenerateTiling(const char *socVersion, int X_dim0, int X_dim1)
     TPosition rightPosition = TPosition::GM;
     CubeFormat rightFormat = CubeFormat::ND;
     DataType rightDtype = DataType::DT_BFLOAT16;
-    bool isTransB = true;
+    bool isTransB = false;
 
     TPosition resultPosition = TPosition::GM;
     CubeFormat resultFormat = CubeFormat::ND;
@@ -36,14 +36,14 @@ uint8_t *GenerateTiling(const char *socVersion, int X_dim0, int X_dim1)
 
     bool isBias = false;
 
-    constexpr int32_t SINGLECORE_M = 512;
-    constexpr int32_t SINGLECORE_N = 512;
-
     optiling::TCubeTiling tilingData;
+    int usedCoreNum = 2;                     // 增加后计算正确，参考：https://gitee.com/ascend/samples/tree/v1.5-8.2.RC1/operator/ascendc/0_introduction/13_matmulleakyrelu_kernellaunch
+    tilingData.set_usedCoreNum(usedCoreNum); // 增加后计算正确，参考：https://gitee.com/ascend/samples/tree/v1.5-8.2.RC1/operator/ascendc/0_introduction/13_matmulleakyrelu_kernellaunch
     auto ascendcPlatform = platform_ascendc::PlatformAscendCManager::GetInstance(socVersion);
     MultiCoreMatmulTiling tilingApi(*ascendcPlatform);
-
-    tilingApi.SetDim(ascendcPlatform->GetCoreNumAiv()); // Set the number of cores that participate in multi-core computaion is 48.
+    tilingApi.SetDim(usedCoreNum); // 增加后计算正确，参考：https://gitee.com/ascend/samples/tree/v1.5-8.2.RC1/operator/ascendc/0_introduction/13_matmulleakyrelu_kernellaunch
+    // SetDim API参考：https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/83RC1alpha003/API/ascendcopapi/atlasascendc_api_07_0693.html
+    // tilingApi.SetDim(ascendcPlatform->GetCoreNumAic()); // Set the number of cores that participate in multi-core computaion is 48.
     tilingApi.SetAType(leftPosition, leftFormat, leftDtype, isTransA);
     tilingApi.SetBType(rightPosition, rightFormat, rightDtype, isTransB);
     tilingApi.SetCType(resultPosition, resultFormat, resultDtype);

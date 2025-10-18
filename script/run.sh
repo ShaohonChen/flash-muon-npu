@@ -60,3 +60,5 @@ SO_FILE=$(find build -name "_C.cpython-*.so" | head -n1)
 cp "$SO_FILE" flash_muon_npu/
 
 echo "Generate .so file to flash_muon_npu/$SO_FILE"
+
+python test/test_matmul_transpose.py
