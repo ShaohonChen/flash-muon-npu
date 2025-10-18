@@ -1,0 +1,16 @@
+# Distribution / packaging
+build/
+*.egg-info/
+
+# IDEs
+.vscode/
+
+# OS
+.DS_Store
+
+# NPU temp file
+kernel_meta/
+fusion_result.json
+
+#python
+__pycache__/
